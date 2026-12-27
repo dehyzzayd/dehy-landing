@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dehy · Agentic AI for finance</title>
+<meta name="description" content="Agentic AI for finance. Coming soon.">
+<meta property="og:title" content="Dehy · Agentic AI for finance">
+<meta property="og:description" content="Coming soon.">
+<meta property="og:image" content="https://dehy.io/hero-figure.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #f5f5f5; --muted: #868686; --dim: #5b5b5b; --accent-btn: #465bff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; color: var(--ink); font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+
+  .nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; height: 64px; padding-inline: 16px; }
+  .brand { display: inline-flex; align-items: flex-start; gap: 11px; color: #fff; }
+  .brand svg { display: block; }
+  .word { height: 29.07px; width: auto; }
+  .pill { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; background: rgba(28,28,30,.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #f2f2f2; font-size: 15px; line-height: 1; white-space: nowrap; transition: background-color 160ms ease; }
+  
+
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, transparent 16%, transparent 52%, rgba(0,0,0,.55) 84%, rgba(0,0,0,.7) 100%); }
+  .copy { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 1; padding-inline: 18px; }
+  h1 { margin: 0; max-width: 1240px; font-weight: 500; font-size: clamp(34px, 3.55vw, 56px); line-height: 1.04; letter-spacing: -.035em; color: #fff; }
+  .mute { color: rgba(255,255,255,.5); }
+  .ctaRow { display: inline-flex; align-items: center; margin-left: 22px; vertical-align: .22em; letter-spacing: 0; }
+  .cta { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--accent-btn); color: #fff; font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; }
+  .pill, .cta { cursor: default; user-select: none; }
+
+
+  .stage { position: absolute; z-index: 1; top: 96px; bottom: 190px; left: clamp(16px, 5.5vw, 96px); right: clamp(16px, 3vw, 48px);
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 420px); gap: clamp(32px, 4vw, 72px); align-items: center; }
+  .player { position: relative; width: 100%; max-height: 100%; aspect-ratio: 16 / 9; justify-self: start; border-radius: 6px; overflow: hidden;
+    background: rgba(8,8,9,.42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); display: grid; place-items: center; }
+  .player .ph { width: 56px; height: 56px; color: rgba(255,255,255,.22); }
+  .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+  .wait { background: #fff; color: #0a0a0a; border-radius: 6px; padding: clamp(22px, 2vw, 32px); }
+  .wait h2 { margin: 0; font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
+  .wait p { margin: 8px 0 22px; color: #6b6b6b; font-size: 14.5px; line-height: 1.45; }
+  .wait label { display: block; margin: 0 0 12px; }
+  .wait label span { display: block; margin-bottom: 6px; font-size: 13px; color: #3a3a3a; }
+  .wait input, .wait select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #dcdcdc; border-radius: 4px; background: #fff; color: #0a0a0a; font: inherit; font-size: 15px; outline: none; transition: border-color .15s; appearance: none; }
+  .wait select { background-image: linear-gradient(45deg, transparent 50%, #777 50%), linear-gradient(135deg, #777 50%, transparent 50%); background-position: calc(100% - 17px) 18px, calc(100% - 12px) 18px; background-size: 5px 5px; background-repeat: no-repeat; }
+  .wait input:focus, .wait select:focus { border-color: #0a0a0a; }
+  .wait button { width: 100%; height: 44px; margin-top: 8px; border: 0; border-radius: 4px; background: #0a0a0a; color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .wait button:hover { background: #262626; }
+  .wait .done { display: none; }
+  .wait.sent form { display: none; } .wait.sent .done { display: block; }
+  .wait .done p { margin-bottom: 0; }
+  .film { padding: clamp(64px, 9vw, 128px) clamp(16px, 4.72vw, 68px) 0; }
+  .film h2 { margin: 0 0 clamp(28px, 3vw, 44px); max-width: 22ch; font-weight: 500; font-size: clamp(28px, 3.1vw, 45px); line-height: 1.06; letter-spacing: -.03em; }
+  .film h2 span { color: var(--muted); }
+  .film video { display: block; width: 100%; height: auto; border-radius: 6px; background: #0b0b0b; }
+
+  footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 56px clamp(16px, 4.72vw, 68px) 48px; color: var(--dim); font-size: 14px; }
+  footer a:hover { color: #fff; }
+
+  @media (max-width: 760px) {
+    h1 { font-size: 29px; line-height: 1.08; }
+    .ctaRow { display: flex; margin: 18px 0 0; }
+    .pill { font-size: 14px; }
+  }
+  @media (max-width: 980px) {
+    .hero { height: auto; min-height: 0; padding: 88px 16px 32px; display: flex; flex-direction: column; gap: 28px; }
+    .stage { position: relative; inset: auto; display: flex; flex-direction: column; gap: 20px; padding: 0; }
+    .player { order: 1; } .wait { order: 2; width: 100%; }
+    .copy { position: relative; bottom: auto; padding: 0; order: -1; }
+    .hero > .copy { order: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Dehy"><svg width="24" height="24" viewBox="12 12 76 76" aria-hidden="true"><defs><mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M8,61 H47 V39 H92" fill="none" stroke="#000" stroke-width="8"/></mask></defs><rect x="12" y="12" width="76" height="76" fill="currentColor" mask="url(#sm)"/></svg><svg class="word" viewBox="80.00 -710 2219.60 860.00" style="aspect-ratio:2219.6/860" fill="currentColor" role="img" aria-label="Dehy"><path transform="scale(1,-1)" d="M79.999267578125 0.0V710.0H316.4002685546875Q486.400634765625 710.0 577.9008178710938 617.5Q669.4010009765625 525.0 669.4010009765625 354.0Q669.4010009765625 184.0 579.4008178710938 92.0Q489.400634765625 0.0 322.4002685546875 0.0ZM210.001953125 113.2017822265625H316.4002685546875Q426.9993896484375 113.2017822265625 480.99884033203125 172.90130615234375Q534.998291015625 232.600830078125 534.998291015625 354.4000244140625Q534.998291015625 477.399169921875 480.99884033203125 537.0986938476562Q426.9993896484375 596.7982177734375 316.4002685546875 596.7982177734375H210.001953125ZM981.600830078125 -12.0Q901.800537109375 -12.0 843.1002807617188 22.4000244140625Q784.4000244140625 56.800048828125 752.2998657226562 119.7000732421875Q720.19970703125 182.60009765625 720.19970703125 267.0001220703125Q720.19970703125 351.400146484375 752.2998657226562 413.8001708984375Q784.4000244140625 476.2001953125 842.5003051757812 511.1002197265625Q900.6005859375 546.000244140625 979.200927734375 546.000244140625Q1055.4013671875 546.000244140625 1112.6016235351562 511.900146484375Q1169.8018798828125 477.800048828125 1201.1019897460938 413.7999267578125Q1232.402099609375 349.7998046875 1232.402099609375 259.999755859375V231.3995361328125H853.00244140625Q856.8023681640625 160.8004150390625 891.302001953125 125.60089111328125Q925.8016357421875 90.4013671875 983.200927734375 90.4013671875Q1026.0003662109375 90.4013671875 1054.300048828125 109.50103759765625Q1082.5997314453125 128.6007080078125 1093.9996337890625 163.8004150390625L1224.8021240234375 155.600341796875Q1203.402099609375 78.199951171875 1138.7017211914062 33.0999755859375Q1074.0013427734375 -12.0 981.600830078125 -12.0ZM853.00244140625 317.4002685546875H1099.599609375Q1095.5997314453125 382.3995361328125 1062.9000854492188 413.79925537109375Q1030.200439453125 445.198974609375 979.200927734375 445.198974609375Q927.801513671875 445.198974609375 894.3018798828125 412.29925537109375Q860.80224609375 379.3995361328125 853.00244140625 317.4002685546875ZM1292.3994140625 0.0V710.0H1420.402099609375V411.7999267578125L1404.001708984375 412.1998291015625Q1412.401611328125 458.199951171875 1436.2015991210938 487.60003662109375Q1460.0015869140625 517.0001220703125 1495.2015991210938 531.5001831054688Q1530.401611328125 546.000244140625 1572.401611328125 546.000244140625Q1631.4017333984375 546.000244140625 1671.5017700195312 520.3002319335938Q1711.601806640625 494.6002197265625 1732.101806640625 448.7001953125Q1752.601806640625 402.8001708984375 1752.601806640625 343.400146484375V0.0H1624.59912109375V311.7996826171875Q1624.59912109375 377.198974609375 1602.8994750976562 409.59869384765625Q1581.1998291015625 441.9984130859375 1533.600341796875 441.9984130859375Q1481.60107421875 441.9984130859375 1451.0015869140625 408.19873046875Q1420.402099609375 374.3990478515625 1420.402099609375 308.799560546875V0.0ZM1858.80029296875 -150.0V-50.7984619140625H1926.6007080078125Q1953.0006103515625 -50.7984619140625 1965.7005615234375 -42.89849853515625Q1978.4005126953125 -34.99853515625 1985.4005126953125 -15.99853515625L1999.6002197265625 21.20068359375H1962.5997314453125L1772.199951171875 534.000244140625H1905.00244140625L2039.4010009765625 140.80322265625L2166.799560546875 534.000244140625H2299.60205078125L2090.6024169921875 -56.1993408203125Q2073.2022705078125 -105.999755859375 2040.6021118164062 -127.9998779296875Q2008.001953125 -150.0 1949.8016357421875 -150.0Z"/></svg></a>
+  <span class="pill">Coming soon</span>
+</header>
+<main>
+  <section class="hero">
+    <picture>
+      <source srcset="hero-figure.webp" type="image/webp">
+      <img src="hero-figure.jpg" alt="An analyst in silhouette against a dusk window" fetchpriority="high">
+    </picture>
+    <div class="shade"></div>
+    <div class="stage">
+      <div class="player" id="film"><video src="crest-film.mp4" poster="crest-film.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Crest, two-minute product film"></video></div>
+      <div class="wait" id="wait">
+        <form>
+          <h2>Join the waitlist</h2>
+          <p>Crest is opening to a small group of funds and analysts first.</p>
+          <label><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span>Firm</span><input name="firm" autocomplete="organization"></label>
+          <label><span>Role</span><select name="role"><option>Portfolio manager</option><option>Analyst</option><option>Research</option><option>Other</option></select></label>
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <div class="done"><h2>You're on the list.</h2><p>We'll write to you when your access is ready.</p></div>
+      </div>
+    </div>
+    <div class="copy">
+      <h1>Agentic AI for finance</h1>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Dehy</span><a href="mailto:hello@dehy.io">hello@dehy.io</a></footer>
+<script src="waitlist.js"></script>
+</body>
+</html>

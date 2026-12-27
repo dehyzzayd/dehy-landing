@@ -11,3 +11,14 @@ form.addEventListener('submit', async (e) => {
   location.href = `mailto:access@dehy.io?subject=${encodeURIComponent('Waitlist: ' + d.name)}&body=${encodeURIComponent(body)}`;
   box.classList.add('sent');
 });
+
+/* The film: start it ourselves (some browsers skip the autoplay attribute) and keep it running. */
+const film = document.querySelector('.player video');
+if (film) {
+  film.muted = true;
+  const play = () => { const p = film.play(); if (p && p.catch) p.catch(() => {}); };
+  if (film.readyState >= 2) play(); else film.addEventListener('loadeddata', play, { once: true });
+  film.addEventListener('pause', () => { if (!document.hidden) setTimeout(play, 300); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((ev) => window.addEventListener(ev, play, { once: true, passive: true }));
+}

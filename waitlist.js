@@ -1,11 +1,18 @@
-/* Waitlist: posts to WAITLIST_URL once the endpoint exists; until then it opens a pre-filled email. */
+/* Waitlist: each sign-up is posted to WAITLIST_URL (a Formspree form), which stores it and emails it on.
+   Until the address is set, a sign-up opens a pre-filled email instead. */
 const WAITLIST_URL = '';
-const box = document.getElementById('wait'), form = box.querySelector('form');
+const box = document.getElementById('wait'), form = box.querySelector('form'), btn = form.querySelector('button');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(form));
   if (WAITLIST_URL) {
-    try { const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw 0; box.classList.add('sent'); return; } catch (_) {}
+    btn.disabled = true; btn.textContent = 'Joining…';
+    try {
+      const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ ...d, _subject: `Waitlist: ${d.name} (${d.firm || 'no firm'})` }) });
+      if (!r.ok) throw new Error(String(r.status));
+      box.classList.add('sent');
+    } catch (_) { btn.disabled = false; btn.textContent = 'Try again'; }
+    return;
   }
   const body = `Name: ${d.name}\nEmail: ${d.email}\nFirm: ${d.firm}\nRole: ${d.role}`;
   location.href = `mailto:access@dehy.io?subject=${encodeURIComponent('Waitlist: ' + d.name)}&body=${encodeURIComponent(body)}`;

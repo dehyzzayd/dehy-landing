@@ -43,7 +43,7 @@ const html=`<!doctype html>
   .stage { position: absolute; z-index: 1; top: 96px; bottom: 190px; left: clamp(16px, 5.5vw, 96px); right: clamp(16px, 3vw, 48px);
     display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 420px); gap: clamp(32px, 4vw, 72px); align-items: center; }
   .player { position: relative; width: 100%; max-height: 100%; aspect-ratio: 16 / 9; justify-self: start; border-radius: 6px; overflow: hidden;
-    background: rgba(8,8,9,.42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); display: grid; place-items: center; }
+    background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); display: grid; place-items: center; }
   .player .ph { width: 56px; height: 56px; color: rgba(255,255,255,.22); }
   .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; pointer-events: none; }
 

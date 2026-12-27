@@ -1,6 +1,6 @@
 /* Waitlist: each sign-up is posted to WAITLIST_URL (a Formspree form), which stores it and emails it on.
    Until the address is set, a sign-up opens a pre-filled email instead. */
-const WAITLIST_URL = '';
+const WAITLIST_URL = 'https://formspree.io/f/xgayrgep';
 const box = document.getElementById('wait'), form = box.querySelector('form'), btn = form.querySelector('button');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
